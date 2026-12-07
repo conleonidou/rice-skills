@@ -167,7 +167,7 @@ claude plugin eval .
 
 ## 🔒 Privacy
 
-The server sees only what your agent sends in a tool call: search filters such as area, dates, guest count and budget. There's no account, and it stores nothing about you. rice never contacts vendors on your behalf: your agent drafts the enquiry, and it goes out only with your go-ahead.
+The server sees only what your agent sends in a tool call: search filters such as area, dates, guest count and budget. There's no account, and it stores nothing about you. rice never contacts vendors on your behalf: your agent drafts the enquiry, and it goes out only with your go-ahead. The full policy is at `/privacy` on your rice site.
 
 ## 💍 Run a wedding business?
 
