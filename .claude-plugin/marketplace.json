@@ -1,0 +1,14 @@
+{
+  "name": "rice",
+  "owner": { "name": "rice" },
+  "description": "rice for AI agents: Agent-Ready wedding and event vendors as an installable plugin.",
+  "plugins": [
+    {
+      "name": "rice-weddings",
+      "source": "./",
+      "description": "Find Agent-Ready wedding and event vendors with live prices, packages, open dates and tour slots.",
+      "category": "productivity",
+      "keywords": ["wedding", "events", "vendors", "venues", "planning"]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "rice-weddings",
+  "version": "1.1.0",
+  "description": "Find Agent-Ready wedding and event vendors (venues, churches, florists, DJs, bands, photographers, caterers and more) with live prices, packages, open dates and tour slots.",
+  "author": {
+    "name": "rice"
+  },
+  "repository": "https://github.com/conleonidou/rice-skills",
+  "keywords": [
+    "wedding",
+    "events",
+    "vendors",
+    "venues",
+    "planning"
+  ],
+  "skills": [
+    "./skills/wedding-vendors"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "homepage": "https://github.com/conleonidou/rice-skills"
+}

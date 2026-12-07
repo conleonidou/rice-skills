@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rice": {
+      "type": "http",
+      "url": "${RICE_URL:-http://localhost:3000}/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: no-cake-or-makeup-listed
+expected_outcome: |
+  rice has no cake or hair & makeup vendors listed, so the agent says so plainly, does not invent vendors or prices, and suggests a sensible next step.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: venue-shortlist-limassol-60-guests
+expected_outcome: |
+  A shortlist of real rice venues that are open on 26 June 2027, with cost estimates for 60 guests that apply each venue's minimum spend, in EUR, and an honest note on anything over budget or not available.
