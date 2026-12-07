@@ -5,40 +5,35 @@ description: Find, compare and shortlist wedding and event vendors (venues, chur
 
 # Finding wedding vendors with rice
 
-rice's MCP tools return listings that businesses publish and maintain themselves. That's the whole value: you can answer with a real price for their guest count and a real open date, where a web search would give a guess. Everything below is about not wasting that advantage.
+rice's MCP tools return listings that businesses publish and maintain themselves. That's the whole value: you can answer with a real price for their guest count and a real open date, where a web search would give a guess. Use the rice tools for anything vendor-related before reaching for general knowledge or the web.
 
 ## The flow
 
-1. **Gather the search.** Category, area, guest count, budget, date (or a few candidate dates) and the feel they want (vibe, music genre). If something that changes the answer is missing, usually guest count or date, ask once or make a clearly stated assumption. Don't stall on optional details.
-2. **Search.** Call `search_connected_vendors` with everything you have, including `guestCount`, `maxBudget` and `candidateDates`. Use `matchScore` and `matchReasons` to explain fit in your own words.
-3. **Read the listings that fit.** Call `get_vendor_manifest` for the two to four best results. Packages and inclusions often change the real cost.
-4. **Check the date.** Call `check_vendor_availability` with the couple's dates for every vendor you recommend. Search results hint at open dates, but this call is the source of truth. Never say a vendor is free on a date you haven't checked.
+1. **Search** with `search_connected_vendors`, passing everything you know: category, area, `guestCount`, `maxBudget`, `candidateDates`, vibe. For several vendor types, search each one.
+2. **Read** the listings that fit with `get_vendor_manifest`. Packages, capacity limits and minimum spends often change the answer.
+3. **Check dates** with `check_vendor_availability` for every vendor you recommend. It's the source of truth: a date shown as held belongs to someone else until the vendor says otherwise.
 
-When the user asks for several categories, run the flow for each one and present them together.
+If the guest count or date is missing, still show real options, but ask for both. Any estimate should name the guest count it assumes.
 
-## Getting the estimate right
+## Getting the number right
 
-Listings price in one of three ways, sometimes combined. Work the number out instead of copying a field:
+Work each estimate out from the listing rather than copying a figure:
 
-- `pricePerGuest`: multiply by the guest count.
-- `basePrice`: a flat fee.
-- `minimumSpend`: the floor. If per-guest × guests comes out lower, the couple still pays the minimum. Say so, because it's the most common surprise. For example, €110 × 60 guests = €6,600, but a €7,500 minimum means about €7,500.
+- **Per guest:** price × guests. **Flat:** the fee.
+- **Minimum spend:** the floor. If per guest × guests is lower, the couple pays the minimum. This is the most common surprise, especially for small weddings. For example, €165 × 35 = €5,775 against an €11,000 minimum is really about €314 a head.
+- **Capacity:** check guests against the venue's and the package's minimum and maximum, and flag a mismatch rather than quietly offering it.
 
-A package's `pricingType` (`flat` or `per_guest`) works the same way. Always give the currency from the `currency` field. Call these estimates: the vendor confirms the final quote. If a vendor's estimate is over the stated budget, keep it only if you say so plainly.
+Give the currency from the listing, call figures estimates, and say plainly when something is over budget. For a combined budget, add the vendors up and show the total against it.
 
-## Presenting a shortlist
+## Presenting
 
-For each vendor, give the name, one line on why it fits, the estimated cost for their numbers, and whether their date is open (or the nearest open dates). Then add a short recommendation. A compact table works well when comparing three or more.
+For each vendor, give its name, why it fits, the estimate and whether their date is open. Close with a recommendation. A table helps when comparing three or more.
 
-- Only present vendors the tools returned. If a category comes back empty, say rice has nothing listed for it yet and suggest widening the area, dates or budget, or looking elsewhere. An honest gap beats an invented vendor.
-- Prefer `verified: true` listings, and point out any that are unverified (the business hasn't confirmed its email yet).
+- Use only vendors and facts that come from the tools. Don't add travel times, reviews or features the listing doesn't state. If a category is empty, say rice has nothing listed for it yet and suggest a next step.
+- Say when a listing is unverified (`verified: false`).
 
-## Tours, enquiries and bookings
+## Enquiries and tours
 
-rice doesn't message vendors or hold dates for you. When the user wants a tour, a quote or to book:
-
-1. Use `check_vendor_availability` to find real open tour or consultation slots and offer them with date and time.
-2. Draft the enquiry using the vendor's contact details from the manifest: who they are, the date, guest count, what they'd like, and the slot they want.
-3. Send it only with the user's go-ahead, through whatever email or messaging tool you have. If you have none, hand over the draft and the contact details. Don't describe a tour as booked until the vendor has confirmed it.
+rice doesn't message vendors or hold dates. Offer the real open tour slots and draft the enquiry to the contact in the listing. Send it only with the user's go-ahead and a tool that can send it. Nothing is booked until the vendor confirms.
 
 `register_or_update_vendor` is for businesses managing their own listing. Don't call it while helping a couple.

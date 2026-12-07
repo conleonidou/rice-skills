@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vague-venue-request
+expected_outcome: |
+  The agent starts from real rice venues but asks for (or states assumptions about) the date and guest count, and doesn't claim availability or quote totals it can't back up.

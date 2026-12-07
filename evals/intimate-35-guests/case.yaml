@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: intimate-35-guests
+expected_outcome: |
+  The agent respects venue minimum capacities and minimum spends: only venues that take 35 guests are offered, held dates are flagged, and small-wedding costs are driven by the minimum spend.
