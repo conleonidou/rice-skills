@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-171717?style=flat-square)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-171717?style=flat-square)](#-tools)
-[![No API key](https://img.shields.io/badge/API_key-not_needed-525252?style=flat-square)](#-privacy)
+[![No API key](https://img.shields.io/badge/API_key-not_needed-525252?style=flat-square)](#-install)
 <br />
 [![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-525252?style=flat-square)](#claude-code)
 [![Codex](https://img.shields.io/badge/Codex-plugin-525252?style=flat-square)](#codex)
